@@ -51,15 +51,15 @@
       --fg: #181818;
       --muted: #52504b;
       --line: rgba(24, 24, 24, 0.14);
-      --line-strong: rgba(24, 24, 24, 0.28);
+      --line-strong: rgba(24, 24, 24, 0.54);
       --soft-fill: rgba(24, 24, 24, 0.07);
       --soft-fill-hover: rgba(24, 24, 24, 0.13);
       --panel-bg: rgba(246, 244, 239, 0.97);
       --panel-input-bg: #ffffff;
       --input-shadow:
-        0 1px 2px -1px oklch(0 0 0 / 0.06),
-        0 2px 4px 0 oklch(0 0 0 / 0.03);
-      --input-border-hover: rgba(24, 24, 24, 0.44);
+        0 1px 2px -1px rgba(0, 0, 0, 0.06),
+        0 2px 4px 0 rgba(0, 0, 0, 0.03);
+      --input-border-hover: rgba(24, 24, 24, 0.76);
       --dock-scrim-strong: rgba(229, 229, 229, 0.96);
       --dock-scrim-mid: rgba(229, 229, 229, 0.86);
       --dock-scrim-clear: rgba(229, 229, 229, 0);
@@ -91,13 +91,13 @@
         --fg: #efede8;
         --muted: #a6a39c;
         --line: rgba(239, 237, 232, 0.14);
-        --line-strong: rgba(239, 237, 232, 0.3);
+        --line-strong: rgba(239, 237, 232, 0.46);
         --soft-fill: rgba(239, 237, 232, 0.09);
         --soft-fill-hover: rgba(239, 237, 232, 0.16);
         --panel-bg: rgba(26, 26, 26, 0.97);
         --panel-input-bg: #141414;
-        --input-shadow: 0 0 0 1px oklch(1 0 0 / 0.04);
-        --input-border-hover: rgba(239, 237, 232, 0.48);
+        --input-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
+        --input-border-hover: rgba(239, 237, 232, 0.72);
         --dock-scrim-strong: rgba(26, 26, 26, 0.96);
         --dock-scrim-mid: rgba(26, 26, 26, 0.86);
         --dock-scrim-clear: rgba(26, 26, 26, 0);
@@ -206,10 +206,10 @@
     .masthead {
       position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 0.5rem 1rem;
-      padding: 0.7rem 1.35rem 0.25rem;
+      gap: 0.2rem 1rem;
+      padding: 0.55rem 1.35rem 0.2rem;
       background: transparent;
       pointer-events: auto;
     }
@@ -242,19 +242,20 @@
     }
 
     .dedication-banner {
+      grid-column: 1 / -1;
+      justify-self: center;
       margin: 0;
       text-align: center;
       font-style: italic;
       font-size: var(--text-banner);
-      line-height: 1.25;
+      line-height: 1.3;
       color: var(--fg);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 34ch;
+      max-width: 42ch;
+      text-wrap: balance;
+      overflow-wrap: break-word;
     }
     .dedication-banner[data-empty="1"] {
-      visibility: hidden;
+      display: none;
     }
     .dedication-banner .ded-ornament {
       color: var(--yule-gold);
@@ -516,10 +517,13 @@
       box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--yule-gold);
       pointer-events: none;
       opacity: 0;
-      will-change: transform;
       transition-property: opacity;
       transition-duration: 150ms;
       transition-timing-function: ease-out;
+    }
+    .karaoke-root[data-mode="countin"] .karaoke-ball,
+    .karaoke-root[data-mode="singing"] .karaoke-ball {
+      will-change: transform;
     }
 
     .karaoke-words {
@@ -654,7 +658,7 @@
       max-width: 46rem;
       margin: 0 auto;
       padding-top: clamp(2.5rem, 6vw, 4rem);
-      padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+      padding-bottom: 3.5rem;
       padding-left: max(1.35rem, env(safe-area-inset-left));
       padding-right: max(1.35rem, env(safe-area-inset-right));
       display: flex;
@@ -771,7 +775,7 @@
     @media (prefers-reduced-motion: no-preference) {
       .customize-body {
         transition-property: opacity, translate;
-        transition-duration: 250ms;
+        transition-duration: 200ms;
         transition-timing-function: ease-out;
       }
       @starting-style {
@@ -801,6 +805,10 @@
       transition-property: border-color;
       transition-duration: 150ms;
       transition-timing-function: ease-out;
+    }
+    input::placeholder {
+      color: var(--muted);
+      opacity: 1;
     }
     @media (hover: hover) {
       select:hover,
@@ -887,6 +895,9 @@
       gap: 0.75rem;
       align-items: end;
     }
+    .share-fields button {
+      min-height: 2.65rem;
+    }
     .panel-actions {
       display: flex;
       flex-wrap: wrap;
@@ -909,11 +920,19 @@
     .panel-status.error { color: var(--warn); }
 
     .panel-colophon {
-      padding-block-start: 1rem;
-      border-block-start: 1px solid var(--line);
+      width: 100%;
+      max-width: 46rem;
+      margin: 0 auto;
+      padding-block: 0 calc(4rem + env(safe-area-inset-bottom));
+      padding-inline-start: max(1.35rem, env(safe-area-inset-left));
+      padding-inline-end: max(1.35rem, env(safe-area-inset-right));
       font-size: var(--text-caption);
       line-height: 1.55;
       color: var(--muted);
+    }
+    .panel-colophon-inner {
+      padding-block-start: 1rem;
+      border-block-start: 1px solid var(--line);
     }
     .panel-colophon p {
       margin: 0 0 0.6rem;
@@ -924,10 +943,15 @@
     .panel-nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem 1.25rem;
-      margin-block-end: 0.75rem;
+      gap: 0.25rem 1.25rem;
+      margin-block-end: 0.5rem;
       font-size: var(--text-caption);
       line-height: 1.4;
+    }
+    .panel-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.5rem;
     }
 
     /* Program & Folklore section */
@@ -1103,11 +1127,6 @@
       input[type="number"] {
         min-height: 2.75rem;
       }
-      .panel-nav a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 2.75rem;
-      }
     }
 
     @container below (width < 290px) {
@@ -1124,22 +1143,15 @@
         min-height: 2.75rem;
       }
       .panel-nav a {
-        display: inline-flex;
-        align-items: center;
         min-height: 2.75rem;
       }
       .masthead {
-        grid-template-columns: minmax(0, 1fr) auto;
         padding: 0.55rem 0.9rem 0.2rem;
-        gap: 0.35rem 0.5rem;
+        gap: 0.25rem 0.5rem;
       }
       .dedication-banner {
-        grid-column: 1 / -1;
-        order: 3;
-        padding-block-start: 0.15rem;
-        max-width: none;
+        padding-block-start: 0.1rem;
       }
-      .dedication-banner[data-empty="1"] { display: none; }
       .panel-triggers { gap: 0.1rem; }
       button.ghost {
         padding: 0.3rem 0.5rem;
@@ -1167,6 +1179,9 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
       }
+      button:not(:disabled):active {
+        scale: none;
+      }
       .k-beat.active {
         transform: none;
       }
@@ -1182,246 +1197,260 @@
   <link rel="modulepreload" crossorigin href="./assets/write-68l1cdSQ.js">
 </head>
 <body>
-  <section class="hero-stage" id="hero-stage" aria-label="Yuletide wireframe choir stage">
-    <h1 class="sr-only">Unglish Yuletide Hymnal</h1>
-    <div class="cinema-world" id="cinema-world">
-      <div class="head" id="head"></div>
-      <canvas id="snow-canvas" aria-hidden="true"></canvas>
-    </div>
+  <main>
+    <section class="hero-stage" id="hero-stage" aria-label="Yuletide wireframe choir stage">
+      <h1 class="sr-only">Unglish Yuletide Hymnal</h1>
+      <div class="cinema-shell">
+        <header class="masthead">
+          <div class="masthead-brand">
+            <span class="crest" aria-hidden="true">
+              <span class="spot-gold">✶</span>
+              <span class="spot-green">❖</span>
+              <span class="spot-red">✶</span>
+            </span>
+            <span class="brand-title">Unglish</span>
+          </div>
 
-    <div class="cinema-shell">
-      <header class="masthead">
-        <div class="masthead-brand">
-          <span class="crest" aria-hidden="true">
-            <span class="spot-gold">✶</span>
-            <span class="spot-green">❖</span>
-            <span class="spot-red">✶</span>
-          </span>
-          <span class="brand-title">Unglish</span>
+          <nav class="panel-triggers" aria-label="Share and dedicate">
+            <button class="ghost" id="spread-joy-btn" type="button">Spread the joy</button>
+          </nav>
+
+          <p class="dedication-banner" id="dedication-banner" data-empty="1"></p>
+        </header>
+
+        <div class="stage-spacer" aria-hidden="true"></div>
+
+        <section class="cinema-dock" aria-label="Karaoke lyrics and playback">
+          <div class="karaoke-root" id="karaoke-root" data-mode="idle" aria-live="off">
+            <div class="karaoke-prelude">
+              <p class="karaoke-dedication-body"></p>
+              <p class="karaoke-dedication-sig"></p>
+              <button class="ghost" id="skip-prelude" type="button" hidden>Skip prelude</button>
+            </div>
+            <p class="karaoke-countin" aria-hidden="true"></p>
+            <div class="karaoke-stage-line">
+              <span class="karaoke-ball" aria-hidden="true"></span>
+              <p class="karaoke-words">Composing Yuletide carol…</p>
+            </div>
+            <p class="karaoke-next"></p>
+          </div>
+
+          <div class="meter" id="meter" data-active="0" aria-hidden="true"><i id="level"></i></div>
+
+          <div class="transport-bar">
+            <div class="transport-buttons">
+              <button id="play-toggle" type="button">Play carol</button>
+              <button class="secondary" id="shuffle-all" type="button">Shuffle</button>
+            </div>
+            <div class="transport-meta">
+              <div class="transport-status" id="status" role="status" aria-live="polite"></div>
+              <span class="transport-status" id="status-progress" aria-live="off"></span>
+              <span class="transport-time" id="transport-time" aria-live="off"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="cinema-world" id="cinema-world">
+        <div class="head" id="head"></div>
+        <canvas id="snow-canvas" aria-hidden="true"></canvas>
+      </div>
+    </section>
+
+    <div class="below-fold">
+      <!-- Inline section: Spread the joy (dedication + hidden-by-default customize + preview + share) -->
+      <section class="editorial-section" id="spread-joy" aria-labelledby="spread-joy-heading">
+        <div class="section-head">
+          <p class="section-kicker">Spread the joy</p>
+          <h2 class="section-title" id="spread-joy-heading">Dedicate and send a carol</h2>
+          <p class="section-lead">
+            Personalize the spoken holiday dedication that plays during the prelude, then preview
+            it on stage or copy a link to share.
+          </p>
         </div>
 
-        <p class="dedication-banner" id="dedication-banner" data-empty="1"></p>
-
-        <nav class="panel-triggers" aria-label="Share and dedicate">
-          <button class="ghost" id="spread-joy-btn" type="button">Spread the joy</button>
-        </nav>
-      </header>
-
-      <div class="stage-spacer" aria-hidden="true"></div>
-
-      <section class="cinema-dock" aria-label="Karaoke lyrics and playback">
-        <div class="karaoke-root" id="karaoke-root" data-mode="idle" aria-live="off">
-          <div class="karaoke-prelude">
-            <p class="karaoke-dedication-body"></p>
-            <p class="karaoke-dedication-sig"></p>
-            <button class="ghost" id="skip-prelude" type="button" hidden>Skip prelude</button>
-          </div>
-          <p class="karaoke-countin" aria-hidden="true"></p>
-          <div class="karaoke-stage-line">
-            <span class="karaoke-ball" aria-hidden="true"></span>
-            <p class="karaoke-words">Composing Yuletide carol…</p>
-          </div>
-          <p class="karaoke-next"></p>
+        <div class="panel-grid">
+          <label class="field">Dedicated to
+            <select id="audience" name="audience">
+              <option value="unglish">Followers of Unglish</option>
+              <option value="friends">Friends</option>
+              <option value="family">Family</option>
+              <option value="followers">Followers</option>
+              <option value="custom">A specific person</option>
+            </select>
+          </label>
+          <label class="field">Recipient name (optional)
+            <input
+              id="recipient"
+              name="recipient"
+              type="text"
+              maxlength="40"
+              placeholder="Aunt Mabel"
+              autocomplete="off"
+            />
+          </label>
+          <label class="field">How this year felt
+            <select id="year-tone" name="year">
+              <option value="great">A great year</option>
+              <option value="hard">A hard year</option>
+              <option value="strange">A strange year</option>
+            </select>
+          </label>
+          <label class="field">Wish for the year ahead
+            <select id="wish-tone" name="wish">
+              <option value="peace">Peace and rest</option>
+              <option value="courage">Bold new beginnings</option>
+              <option value="together">More time together</option>
+            </select>
+          </label>
+          <label class="field wide">Signed (optional)
+            <input
+              id="sender"
+              name="sender"
+              type="text"
+              maxlength="32"
+              placeholder="Ryan"
+              autocomplete="name"
+            />
+          </label>
         </div>
 
-        <div class="meter" id="meter" data-active="0" aria-hidden="true"><i id="level"></i></div>
+        <blockquote class="dedication-preview" id="dedication-preview">
+          <span id="dedication-preview-body"></span>
+          <span class="dedication-preview-sig" id="dedication-preview-sig"></span>
+        </blockquote>
 
-        <div class="transport-bar">
-          <div class="transport-buttons">
-            <button id="play-toggle" type="button">Play carol</button>
-            <button class="secondary" id="shuffle-all" type="button">Shuffle</button>
+        <details class="customize-disclosure" id="customize-details">
+          <summary>Customize carol, voice, and stage</summary>
+          <div class="customize-body">
+            <div class="panel-grid">
+              <label class="field wide">Carol
+                <select id="carol" name="carol">
+                  <option value="deck">No. 1 · Deck the Halls</option>
+                  <option value="jingle">No. 2 · Jingle Bells</option>
+                  <option value="bells">No. 3 · Carol of the Bells</option>
+                  <option value="faithful">No. 4 · O Come, All Ye Faithful</option>
+                  <option value="silent">No. 5 · Silent Night</option>
+                  <option value="twelve">No. 6 · The Twelve Days of Christmas</option>
+                  <option value="frosty">No. 7 · Frosty the Snowman</option>
+                  <option value="rudolph">No. 8 · Rudolph the Red-Nosed Reindeer</option>
+                </select>
+              </label>
+              <label class="field">Lead voice
+                <select id="voice" name="voice">
+                  <option value="baritone">Cathedral baritone</option>
+                  <option value="alto">Vesper alto</option>
+                  <option value="chorister">Treble chorister</option>
+                  <option value="ghost">Victorian specter</option>
+                  <option value="feral">Feral wassailer</option>
+                </select>
+              </label>
+              <label class="field">Headpiece
+                <select id="hat" name="hat">
+                  <option value="choir">Trio mix</option>
+                  <option value="cap">Yule cap</option>
+                  <option value="antlers">Stag antlers</option>
+                  <option value="crown">Cracker crown</option>
+                  <option value="none">Bare skull</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="share-fields">
+              <label class="field">Seed
+                <input
+                  id="seed-input"
+                  name="seed"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="999999999"
+                  value="2512"
+                />
+              </label>
+              <button class="secondary" id="apply-seed" type="button">Load seed</button>
+            </div>
+
+            <div class="panel-toggles">
+              <label class="toggle">
+                <input id="backing" name="backing" type="checkbox" checked />
+                MIDI backing track
+              </label>
+              <label class="toggle">
+                <input id="morph" name="morph" type="checkbox" checked />
+                Include affixes
+              </label>
+              <label class="toggle">
+                <input id="snow" name="snow" type="checkbox" checked />
+                Snowfall
+              </label>
+            </div>
           </div>
-          <div class="transport-meta">
-            <div class="transport-status" id="status" role="status" aria-live="polite"></div>
-            <span class="transport-status" id="status-progress" aria-live="off"></span>
-            <span class="transport-time" id="transport-time" aria-live="off"></span>
+        </details>
+
+        <div class="panel-actions">
+          <button id="preview-card" type="button">Preview on stage</button>
+          <button class="secondary" id="copy-link" type="button">Copy link</button>
+          <button class="secondary" id="copy-text" type="button">Copy lyrics</button>
+          <button class="secondary" id="download-card" type="button">Download PNG</button>
+        </div>
+
+        <p class="panel-status" id="share-status" role="status" aria-live="polite">
+          Share links preserve your dedication, carol, seed, voice, and headpieces.
+        </p>
+      </section>
+
+      <!-- Inline section: Program & folklore (below the fold) -->
+      <section class="editorial-section" id="program-section" aria-labelledby="program-heading">
+        <div class="section-head">
+          <p class="section-kicker" id="program-heading">Program</p>
+        </div>
+
+        <div class="hymn-header">
+          <div>
+            <span class="hymn-numeral" id="hymn-no">No. 1</span>
+            <h2 class="hymn-title" id="hymn-title">Deck the Halls</h2>
+          </div>
+          <span class="hymn-seed" id="hymn-seed">seed #2512</span>
+          <div class="hymn-meta" id="hymn-meta">Nos Galan · 8.9.8.9.8.9.8.9 · 3-part · 127 BPM</div>
+        </div>
+        <p class="hymn-dedication" id="hymn-dedication" hidden></p>
+        <div class="hymn-lines" id="hymn-lines"></div>
+        <p class="hymn-footnote" id="hymn-footnote"></p>
+
+        <div class="folklore-section">
+          <div class="specimen-grid">
+            <div>
+              <div class="specimen-label">
+                <span class="specimen-dot spot-gold" aria-hidden="true"></span>Observed feast
+              </div>
+              <div class="specimen-value" id="feast-name">—</div>
+            </div>
+            <div>
+              <div class="specimen-label">
+                <span class="specimen-dot spot-red" aria-hidden="true"></span>Honorary title
+              </div>
+              <div class="specimen-value" id="honorific">—</div>
+            </div>
+            <div class="specimen-dish">
+              <div class="specimen-label">
+                <span class="specimen-dot spot-green" aria-hidden="true"></span>Ritual dish
+              </div>
+              <div class="specimen-value" id="dish-name">—</div>
+              <p class="specimen-note" id="dish-note"></p>
+            </div>
+          </div>
+          <p class="decree-box" id="decree-text"></p>
+          <div class="panel-actions">
+            <button class="secondary" id="speak-decree" type="button">Speak decree</button>
           </div>
         </div>
       </section>
     </div>
-  </section>
+  </main>
 
-  <main class="below-fold">
-    <!-- Inline section: Spread the joy (dedication + hidden-by-default customize + preview + share) -->
-    <section class="editorial-section" id="spread-joy" aria-labelledby="spread-joy-heading">
-      <div class="section-head">
-        <p class="section-kicker">Spread the joy</p>
-        <h2 class="section-title" id="spread-joy-heading">Dedicate and send a carol</h2>
-        <p class="section-lead">
-          Personalize the spoken holiday dedication that plays during the prelude, then preview
-          it on stage or copy a link to share.
-        </p>
-      </div>
-
-      <div class="panel-grid">
-        <label class="field">Dedicated to
-          <select id="audience" aria-label="Dedication audience">
-            <option value="unglish">Followers of Unglish</option>
-            <option value="friends">Friends</option>
-            <option value="family">Family</option>
-            <option value="followers">Followers</option>
-            <option value="custom">A specific person</option>
-          </select>
-        </label>
-        <label class="field">Recipient name (optional)
-          <input
-            id="recipient"
-            type="text"
-            maxlength="40"
-            placeholder="Aunt Mabel"
-            autocomplete="off"
-          />
-        </label>
-        <label class="field">How this year felt
-          <select id="year-tone" aria-label="How this year felt">
-            <option value="great">A great year</option>
-            <option value="hard">A hard year</option>
-            <option value="strange">A strange year</option>
-          </select>
-        </label>
-        <label class="field">Wish for the year ahead
-          <select id="wish-tone" aria-label="Wish for the year ahead">
-            <option value="peace">Peace and rest</option>
-            <option value="courage">Bold new beginnings</option>
-            <option value="together">More time together</option>
-          </select>
-        </label>
-        <label class="field wide">Signed (optional)
-          <input
-            id="sender"
-            type="text"
-            maxlength="32"
-            placeholder="Ryan"
-            autocomplete="off"
-          />
-        </label>
-      </div>
-
-      <blockquote class="dedication-preview" id="dedication-preview">
-        <span id="dedication-preview-body"></span>
-        <span class="dedication-preview-sig" id="dedication-preview-sig"></span>
-      </blockquote>
-
-      <details class="customize-disclosure" id="customize-details">
-        <summary>Customize carol, voice, and stage</summary>
-        <div class="customize-body">
-          <div class="panel-grid">
-            <label class="field wide">Carol
-              <select id="carol" aria-label="Yuletide carol">
-                <option value="deck">No. 1 · Deck the Halls</option>
-                <option value="jingle">No. 2 · Jingle Bells</option>
-                <option value="bells">No. 3 · Carol of the Bells</option>
-                <option value="faithful">No. 4 · O Come, All Ye Faithful</option>
-                <option value="silent">No. 5 · Silent Night</option>
-                <option value="twelve">No. 6 · The Twelve Days of Christmas</option>
-                <option value="frosty">No. 7 · Frosty the Snowman</option>
-                <option value="rudolph">No. 8 · Rudolph the Red-Nosed Reindeer</option>
-              </select>
-            </label>
-            <label class="field">Lead voice
-              <select id="voice" aria-label="Lead voice">
-                <option value="baritone">Cathedral baritone</option>
-                <option value="alto">Vesper alto</option>
-                <option value="chorister">Treble chorister</option>
-                <option value="ghost">Victorian specter</option>
-                <option value="feral">Feral wassailer</option>
-              </select>
-            </label>
-            <label class="field">Headpiece
-              <select id="hat" aria-label="Headpiece">
-                <option value="choir">Trio mix</option>
-                <option value="cap">Yule cap</option>
-                <option value="antlers">Stag antlers</option>
-                <option value="crown">Cracker crown</option>
-                <option value="none">Bare skull</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="share-fields">
-            <label class="field">Seed
-              <input id="seed-input" type="number" min="1" max="999999999" value="2512" />
-            </label>
-            <button class="secondary" id="apply-seed" type="button">Load seed</button>
-          </div>
-
-          <div class="panel-toggles">
-            <label class="toggle">
-              <input id="backing" type="checkbox" checked />
-              MIDI backing track
-            </label>
-            <label class="toggle">
-              <input id="morph" type="checkbox" checked />
-              Include affixes
-            </label>
-            <label class="toggle">
-              <input id="snow" type="checkbox" checked />
-              Snowfall
-            </label>
-          </div>
-        </div>
-      </details>
-
-      <div class="panel-actions">
-        <button id="preview-card" type="button">Preview on stage</button>
-        <button class="secondary" id="copy-link" type="button">Copy link</button>
-        <button class="secondary" id="copy-text" type="button">Copy lyrics</button>
-        <button class="secondary" id="download-card" type="button">Download PNG</button>
-      </div>
-
-      <p class="panel-status" id="share-status" role="status" aria-live="polite">
-        Share links preserve your dedication, carol, seed, voice, and headpieces.
-      </p>
-    </section>
-
-    <!-- Inline section: Program & folklore (below the fold) -->
-    <section class="editorial-section" id="program-section" aria-labelledby="program-heading">
-      <div class="section-head">
-        <p class="section-kicker" id="program-heading">Program</p>
-      </div>
-
-      <div class="hymn-header">
-        <div>
-          <span class="hymn-numeral" id="hymn-no">No. 1</span>
-          <h2 class="hymn-title" id="hymn-title">Deck the Halls</h2>
-        </div>
-        <span class="hymn-seed" id="hymn-seed">seed #2512</span>
-        <div class="hymn-meta" id="hymn-meta">Nos Galan · 8.9.8.9.8.9.8.9 · 3-part · 127 BPM</div>
-      </div>
-      <p class="hymn-dedication" id="hymn-dedication" hidden></p>
-      <div class="hymn-lines" id="hymn-lines"></div>
-      <p class="hymn-footnote" id="hymn-footnote"></p>
-
-      <div class="folklore-section">
-        <div class="specimen-grid">
-          <div>
-            <div class="specimen-label">
-              <span class="specimen-dot spot-gold" aria-hidden="true"></span>Observed feast
-            </div>
-            <div class="specimen-value" id="feast-name">—</div>
-          </div>
-          <div>
-            <div class="specimen-label">
-              <span class="specimen-dot spot-red" aria-hidden="true"></span>Honorary title
-            </div>
-            <div class="specimen-value" id="honorific">—</div>
-          </div>
-          <div class="specimen-dish">
-            <div class="specimen-label">
-              <span class="specimen-dot spot-green" aria-hidden="true"></span>Ritual dish
-            </div>
-            <div class="specimen-value" id="dish-name">—</div>
-            <p class="specimen-note" id="dish-note"></p>
-          </div>
-        </div>
-        <p class="decree-box" id="decree-text"></p>
-        <div class="panel-actions">
-          <button class="secondary" id="speak-decree" type="button">Speak decree</button>
-        </div>
-      </div>
-    </section>
-
-    <footer class="panel-colophon">
+  <footer class="panel-colophon">
+    <div class="panel-colophon-inner">
       <nav class="panel-nav" aria-label="Unglish pages">
         <a href="../index.html">Unglish home</a>
         <a href="https://unglish.github.io/word-generator/vocal.html">Vocal demo</a>
@@ -1438,8 +1467,8 @@
         On iPhone and iPad, Safari uses the media playback channel so the Ring/Silent switch does
         not mute the choir.
       </p>
-    </footer>
-  </main>
+    </div>
+  </footer>
 
 </body>
 </html>
