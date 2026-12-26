@@ -56,6 +56,14 @@
       --soft-fill-hover: rgba(24, 24, 24, 0.13);
       --panel-bg: rgba(246, 244, 239, 0.97);
       --panel-input-bg: #ffffff;
+      --surface-ring:
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 1px 2px -1px rgba(0, 0, 0, 0.06),
+        0 2px 4px 0 rgba(0, 0, 0, 0.04);
+      --surface-ring-hover:
+        0 0 0 1px rgba(0, 0, 0, 0.1),
+        0 1px 2px -1px rgba(0, 0, 0, 0.08),
+        0 2px 4px 0 rgba(0, 0, 0, 0.06);
       --input-shadow:
         0 1px 2px -1px rgba(0, 0, 0, 0.06),
         0 2px 4px 0 rgba(0, 0, 0, 0.03);
@@ -96,6 +104,8 @@
         --soft-fill-hover: rgba(239, 237, 232, 0.16);
         --panel-bg: rgba(26, 26, 26, 0.97);
         --panel-input-bg: #141414;
+        --surface-ring: 0 0 0 1px rgba(255, 255, 255, 0.08);
+        --surface-ring-hover: 0 0 0 1px rgba(255, 255, 255, 0.14);
         --input-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04);
         --input-border-hover: rgba(239, 237, 232, 0.72);
         --dock-scrim-strong: rgba(26, 26, 26, 0.96);
@@ -155,6 +165,7 @@
       text-underline-position: from-font;
       text-decoration-thickness: from-font;
       text-underline-offset: 0.18em;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .spot-gold { color: var(--yule-gold); }
@@ -287,7 +298,7 @@
       cursor: pointer;
       max-width: 100%;
       -webkit-tap-highlight-color: transparent;
-      transition-property: scale, opacity, background-color, color;
+      transition-property: scale, opacity, background-color, color, box-shadow;
       transition-duration: 150ms;
       transition-timing-function: ease-out;
     }
@@ -302,14 +313,13 @@
       background: var(--soft-fill);
       color: var(--fg);
       border-color: transparent;
+      box-shadow: var(--surface-ring);
     }
     button.ghost {
       min-height: 2.15rem;
       padding: 0.35rem 0.65rem;
-      font-family: var(--font-mono);
-      font-size: var(--text-meta);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      font-size: var(--text-caption);
+      line-height: 1.3;
       white-space: nowrap;
       background: transparent;
       color: var(--muted);
@@ -319,10 +329,13 @@
       button:hover:not(:disabled) { opacity: 0.84; }
       button.secondary:hover:not(:disabled) {
         background: var(--soft-fill-hover);
+        box-shadow: var(--surface-ring-hover);
         opacity: 1;
       }
       button.ghost:hover:not(:disabled) {
         color: var(--fg);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
         opacity: 1;
       }
       a:hover {
@@ -425,12 +438,10 @@
     }
     .karaoke-dedication-sig {
       margin: 0.48rem 0 0;
-      font-family: var(--font-mono);
-      font-size: var(--text-meta);
+      font-style: normal;
+      font-size: var(--text-caption);
       line-height: 1.4;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--yule-gold);
+      color: var(--muted);
       overflow-wrap: break-word;
     }
     .karaoke-dedication-sig:empty {
@@ -679,17 +690,7 @@
     .section-head {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
-    }
-    .section-kicker {
-      margin: 0;
-      font-family: var(--font-mono);
-      font-size: var(--text-meta);
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--yule-gold);
+      gap: 0.4rem;
     }
     .section-title {
       margin: 0;
@@ -722,14 +723,12 @@
       min-height: 2.75rem;
       padding-block: 0.7rem;
       cursor: pointer;
-      font-family: var(--font-mono);
-      font-size: var(--text-label);
-      line-height: 1.3;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--muted);
+      font-size: var(--text-body);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--fg);
       -webkit-tap-highlight-color: transparent;
-      transition-property: color;
+      transition-property: color, opacity;
       transition-duration: 150ms;
       transition-timing-function: ease-out;
     }
@@ -739,22 +738,25 @@
     details.customize-disclosure > summary::after {
       content: "+";
       display: inline-grid;
-      place-items: center;
+      align-items: center;
+      justify-items: end;
       width: 1.25rem;
       height: 1.25rem;
       flex-shrink: 0;
-      font-size: 1rem;
+      font-size: 1.05rem;
+      font-weight: 400;
       line-height: 1;
-      color: var(--yule-gold);
-    }
-    details.customize-disclosure[open] > summary {
-      color: var(--fg);
+      color: var(--muted);
+      transition-property: color;
+      transition-duration: 150ms;
+      transition-timing-function: ease-out;
     }
     details.customize-disclosure[open] > summary::after {
       content: "−";
+      color: var(--fg);
     }
     @media (hover: hover) {
-      details.customize-disclosure > summary:hover {
+      details.customize-disclosure > summary:hover::after {
         color: var(--fg);
       }
     }
@@ -840,6 +842,7 @@
       font-size: var(--text-body);
       line-height: 1.35;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .panel-grid {
@@ -857,11 +860,11 @@
     }
     .dedication-preview {
       margin: 0;
-      padding: 0.85rem 1rem;
-      border-inline-start: 2px solid var(--yule-gold);
+      padding: 1rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: 3px;
       background: var(--soft-fill);
-      border-start-end-radius: 3px;
-      border-end-end-radius: 3px;
+      box-shadow: var(--surface-ring);
       font-size: var(--text-body);
       font-style: italic;
       line-height: 1.55;
@@ -875,14 +878,11 @@
     }
     .dedication-preview-sig {
       display: block;
-      margin-block-start: 0.45rem;
-      font-family: var(--font-mono);
+      margin-block-start: 0.5rem;
       font-style: normal;
-      font-size: var(--text-meta);
+      font-size: var(--text-caption);
       line-height: 1.4;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--yule-gold);
+      color: var(--muted);
       overflow-wrap: break-word;
     }
     .dedication-preview-sig:empty {
@@ -961,19 +961,16 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 0.35rem 0.75rem;
-      padding-block-end: 0.7rem;
+      padding-block-end: 0.75rem;
       border-block-end: 1px solid var(--line);
     }
     .hymn-numeral {
-      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: var(--text-label);
+      font-size: var(--text-caption);
       line-height: 1.2;
-      letter-spacing: 0.06em;
-      color: var(--yule-red);
-      text-transform: uppercase;
+      color: var(--muted);
       white-space: nowrap;
-      margin-inline-end: 0.45em;
+      margin-inline-end: 0.5em;
     }
     .hymn-title {
       display: inline;
@@ -989,22 +986,15 @@
       font-variant-numeric: tabular-nums;
       font-size: var(--text-meta);
       line-height: 1.2;
-      text-box: trim-both cap alphabetic;
       white-space: nowrap;
-      color: var(--yule-gold);
-      border: 1px solid var(--yule-gold);
-      border-radius: 3px;
-      padding: 0.28rem 0.5rem;
+      color: var(--muted);
     }
     .hymn-meta {
       width: 100%;
-      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: var(--text-meta);
-      line-height: 1.4;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--yule-green);
+      font-size: var(--text-caption);
+      line-height: 1.45;
+      color: var(--muted);
     }
     .hymn-dedication {
       margin: 0;
@@ -1023,8 +1013,7 @@
       border-block-end: 1px solid var(--line);
     }
     .hymn-line.refrain {
-      padding-inline-start: 0.75em;
-      border-inline-start: 2px solid var(--yule-green);
+      padding-inline-start: 1.25rem;
     }
     .hymn-line.refrain .hymn-words { font-style: italic; }
     .hymn-words {
@@ -1067,27 +1056,11 @@
     }
     .specimen-dish { grid-column: 1 / -1; }
     .specimen-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4em;
-      font-family: var(--font-mono);
-      font-size: var(--text-meta);
+      font-size: var(--text-label);
       line-height: 1.3;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       color: var(--muted);
       margin-block-end: 0.2rem;
     }
-    .specimen-dot {
-      width: 0.42rem;
-      height: 0.42rem;
-      border-radius: 50%;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .specimen-dot.spot-gold { background: var(--yule-gold); }
-    .specimen-dot.spot-red { background: var(--yule-red); }
-    .specimen-dot.spot-green { background: var(--yule-green); }
     .specimen-value {
       font-size: var(--text-lead);
       font-weight: 700;
@@ -1261,7 +1234,6 @@
       <!-- Inline section: Spread the joy (dedication + hidden-by-default customize + preview + share) -->
       <section class="editorial-section" id="spread-joy" aria-labelledby="spread-joy-heading">
         <div class="section-head">
-          <p class="section-kicker">Spread the joy</p>
           <h2 class="section-title" id="spread-joy-heading">Dedicate and send a carol</h2>
           <p class="section-lead">
             Personalize the spoken holiday dedication that plays during the prelude, then preview
@@ -1401,11 +1373,7 @@
       </section>
 
       <!-- Inline section: Program & folklore (below the fold) -->
-      <section class="editorial-section" id="program-section" aria-labelledby="program-heading">
-        <div class="section-head">
-          <p class="section-kicker" id="program-heading">Program</p>
-        </div>
-
+      <section class="editorial-section" id="program-section" aria-labelledby="hymn-title">
         <div class="hymn-header">
           <div>
             <span class="hymn-numeral" id="hymn-no">No. 1</span>
@@ -1421,21 +1389,15 @@
         <div class="folklore-section">
           <div class="specimen-grid">
             <div>
-              <div class="specimen-label">
-                <span class="specimen-dot spot-gold" aria-hidden="true"></span>Observed feast
-              </div>
+              <div class="specimen-label">Observed feast</div>
               <div class="specimen-value" id="feast-name">—</div>
             </div>
             <div>
-              <div class="specimen-label">
-                <span class="specimen-dot spot-red" aria-hidden="true"></span>Honorary title
-              </div>
+              <div class="specimen-label">Honorary title</div>
               <div class="specimen-value" id="honorific">—</div>
             </div>
             <div class="specimen-dish">
-              <div class="specimen-label">
-                <span class="specimen-dot spot-green" aria-hidden="true"></span>Ritual dish
-              </div>
+              <div class="specimen-label">Ritual dish</div>
               <div class="specimen-value" id="dish-name">—</div>
               <p class="specimen-note" id="dish-note"></p>
             </div>
