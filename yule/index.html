@@ -916,12 +916,12 @@
       }
     }
   </style>
-  <script type="module" crossorigin src="./yule.js?v=6713933a96fc"></script>
+  <script type="module" crossorigin src="./yule.js?v=2ba4c1d50ed3"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/iosAudio-EjBrD4oS.js">
   <link rel="modulepreload" crossorigin href="./assets/index-Q3SBkUEB.js">
   <link rel="modulepreload" crossorigin href="./assets/write-9x-T7yLf.js">
-  <link rel="stylesheet" crossorigin href="./assets/yule-BluQhssT.css">
+  <link rel="stylesheet" crossorigin href="./assets/yule-B2sRaqrF.css">
 </head>
 <body>
   <main>
@@ -1072,14 +1072,14 @@
             <button class="ghost" id="undo-shuffle" aria-label="Undo shuffle" type="button" hidden>Undo</button>
             <button class="ghost" id="shuffle-all" type="button">
               <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2c5 0 8-12 13-12h3m-3-3 3 3-3 3"/></svg>
-              Shuffle
+              <span id="shuffle-label">Shuffle</span>
             </button>
           </div>
           <div id="scene-picker" role="group" aria-labelledby="theme-heading"></div>
-          <p id="mix-status" role="status" class="sr-only"></p>
+          <p id="mix-status" role="status"></p>
         </div>
         <details class="customize-disclosure" id="customize-details">
-          <summary>Fine-tune the show</summary>
+          <summary>Fine-tune the show<span id="lock-count"></span></summary>
           <div class="customize-body">
             <div class="shuffle-options">
               <p>Lock your favourites. Shuffle changes the rest.</p>
