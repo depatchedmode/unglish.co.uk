@@ -916,12 +916,12 @@
       }
     }
   </style>
-  <script type="module" crossorigin src="./yule.js?v=e5dd1e256644"></script>
+  <script type="module" crossorigin src="./yule.js?v=6713933a96fc"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
   <link rel="modulepreload" crossorigin href="./assets/iosAudio-EjBrD4oS.js">
   <link rel="modulepreload" crossorigin href="./assets/index-Q3SBkUEB.js">
   <link rel="modulepreload" crossorigin href="./assets/write-9x-T7yLf.js">
-  <link rel="stylesheet" crossorigin href="./assets/yule-C0xuDAtd.css">
+  <link rel="stylesheet" crossorigin href="./assets/yule-BluQhssT.css">
 </head>
 <body>
   <main>
@@ -1163,7 +1163,10 @@
             <button class="secondary" id="preview-card" type="button">Preview card</button>
             <button id="copy-link" type="button">Copy card link</button>
           </div>
-          <p class="panel-status" id="share-status" role="status" aria-live="polite"></p>
+          <div class="panel-status" id="share-status">
+            <div id="share-feedback" role="status" aria-live="polite"></div>
+            <div id="manual-copy"></div>
+          </div>
         </div>
       </section>
     </div>
