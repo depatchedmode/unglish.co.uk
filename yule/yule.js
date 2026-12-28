@@ -1,1 +1,1 @@
-import './assets/yule-1xKVq1vU.js';
+import './assets/yule-BgieDIaH.js';
