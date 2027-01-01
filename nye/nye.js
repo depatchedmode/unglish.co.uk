@@ -1,1 +1,1 @@
-import './assets/nye-vYFBARxv.js';
+import './assets/nye-De4SXGv2.js';
